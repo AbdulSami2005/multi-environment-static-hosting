@@ -1,66 +1,296 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multi-Environment CDN | Development</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multi-Environment Static Web Hosting with CDN — Cloud Computing project using AWS S3, CloudFront and GitHub Actions.">
+  <title>Multi-Environment Static Hosting | Cloud Computing Project</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body data-environment="development">
-    <header>
-        <div class="brand">CLOUD<span>DEPLOY</span></div>
-        <span class="environment dev">DEVELOPMENT</span>
-    </header>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#home">Cloud<span>Deploy</span></a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#services">AWS Services</a>
+      <a href="#pipeline">CI/CD</a>
+      <a href="#security">Security</a>
+      <a href="#testing">Testing</a>
+    </nav>
+    <span class="environment">DEVELOPMENT ENVIRONMENT</span>
+  </header>
 
-    <main>
-        <section class="hero">
-            <p class="eyebrow">AWS CLOUD COMPUTING PROJECT</p>
-            <h1>Multi-Environment<br>Static Web Hosting</h1>
-            <p>Globally distributed website powered by Amazon S3,
-               CloudFront CDN and automated deployment pipelines.</p>
-            <div class="status">
-                <span class="dot"></span> Development environment active
-            </div>
-        </section>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">CLOUD COMPUTING PROJECT</span>
+        <h1>Multi-Environment Static Web Hosting <span>with CDN</span></h1>
+        <p class="hero-description">
+          A cloud-based deployment solution that hosts separate development
+          and production websites using private Amazon S3 buckets, Amazon
+          CloudFront content delivery, and automated GitHub Actions workflows.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://d1qwc8y6ci64u3.cloudfront.net" target="_blank" rel="noopener">Open Development Website ↗</a>
+          <a class="btn secondary" href="https://github.com/AbdulSami2005/multi-environment-static-hosting" target="_blank" rel="noopener">View GitHub Repository ↗</a>
+        </div>
+        <div class="hero-note"><span class="status-dot"></span> Development deployment workflow configured</div>
+      </div>
+      <div class="hero-visual">
+        <div class="terminal">
+          <div class="terminal-top"><i></i><i></i><i></i><span>deployment-status</span></div>
+          <p class="terminal-muted">$ git push origin develop</p>
+          <p class="terminal-green">✓ GitHub Actions triggered</p>
+          <p class="terminal-green">✓ AWS credentials configured</p>
+          <p class="terminal-green">✓ S3 deployment completed</p>
+          <p class="terminal-green">✓ CloudFront invalidation requested</p>
+          <div class="terminal-result">DEPLOYMENT PIPELINE READY</div>
+        </div>
+      </div>
+    </section>
 
-        <section class="grid">
-            <article class="card">
-                <h3>Environment</h3>
-                <p class="value">DEV</p>
-                <small>Development deployment</small>
-            </article>
-            <article class="card">
-                <h3>Deployment Version</h3>
-                <p class="value">v1.0.0</p>
-                <small>Release 001</small>
-            </article>
-            <article class="card">
-                <h3>Hosting Service</h3>
-                <p class="value">Amazon S3</p>
-                <small>Private object storage</small>
-            </article>
-            <article class="card">
-                <h3>CDN Service</h3>
-                <p class="value">CloudFront</p>
-                <small>Global edge delivery</small>
-            </article>
-        </section>
+    <section class="stats">
+      <article><strong>2</strong><span>Environments</span></article>
+      <article><strong>2</strong><span>Private S3 Buckets</span></article>
+      <article><strong>2</strong><span>CloudFront Distributions</span></article>
+      <article><strong>2</strong><span>GitHub Workflows</span></article>
+    </section>
 
-        <section class="info">
-            <h2>Infrastructure Overview</h2>
-            <p>Storage: Amazon S3</p>
-            <p>Content Delivery: Amazon CloudFront</p>
-            <p>Security: HTTPS and private S3 origin</p>
-            <p>Region: Asia Pacific (Sydney)</p>
-            <p>Deployment: GitHub Actions (planned)</p>
-            <p>Last updated: <span id="updated"></span></p>
-        </section>
-    </main>
+    <section class="section" id="overview">
+      <div class="section-heading">
+        <span class="eyebrow">01 / PROJECT OVERVIEW</span>
+        <h2>What does this project do?</h2>
+        <p>
+          This project demonstrates how a static website can be deployed and
+          delivered through AWS cloud infrastructure with independent
+          development and production environments.
+        </p>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <div class="icon">🌐</div>
+          <h3>Static Web Hosting</h3>
+          <p>HTML, CSS and other static website assets are stored in Amazon S3 buckets without making the buckets publicly accessible.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚡</div>
+          <h3>Global Content Delivery</h3>
+          <p>Amazon CloudFront distributes website content over HTTPS using private S3 origins and Origin Access Control.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🔄</div>
+          <h3>Automated Deployment</h3>
+          <p>GitHub Actions automatically synchronizes the correct website files to the matching S3 environment after a branch push.</p>
+        </article>
+      </div>
+    </section>
 
-    <footer>Multi-Environment Static Web Hosting with CDN | Development</footer>
-    <script>
-        document.getElementById("updated").textContent =
-            new Date().toLocaleString();
-    </script>
+    <section class="section dark-section" id="architecture">
+      <div class="section-heading">
+        <span class="eyebrow">02 / SYSTEM ARCHITECTURE</span>
+        <h2>How the infrastructure works</h2>
+        <p>Two independent deployment paths prevent development changes from directly deploying to production.</p>
+      </div>
+      <div class="architecture">
+        <div class="arch-source">
+          <div class="arch-box"><strong>GitHub Repository</strong><small>Website source code</small></div>
+          <div class="branch-row">
+            <div class="branch dev-branch"><b>develop</b><small>Development workflow</small></div>
+            <div class="branch prod-branch"><b>main</b><small>Production workflow</small></div>
+          </div>
+        </div>
+        <div class="arch-paths">
+          <div class="arch-path">
+            <span class="path-label">DEVELOPMENT PATH</span>
+            <div class="arch-box"><strong>GitHub Actions</strong><small>deploy-dev.yml</small></div>
+            <span class="arrow">↓</span>
+            <div class="arch-box"><strong>Private S3 Bucket</strong><small>multi-env-dev</small></div>
+            <span class="arrow">↓</span>
+            <div class="arch-box"><strong>CloudFront CDN</strong><small>Development distribution</small></div>
+            <span class="arrow">↓</span>
+            <a class="arch-destination" href="https://d1qwc8y6ci64u3.cloudfront.net" target="_blank" rel="noopener">Open Development ↗</a>
+          </div>
+          <div class="arch-path">
+            <span class="path-label">PRODUCTION PATH</span>
+            <div class="arch-box"><strong>GitHub Actions</strong><small>deploy-prod.yml</small></div>
+            <span class="arrow">↓</span>
+            <div class="arch-box"><strong>Private S3 Bucket</strong><small>multi-env-prod</small></div>
+            <span class="arrow">↓</span>
+            <div class="arch-box"><strong>CloudFront CDN</strong><small>Production distribution</small></div>
+            <span class="arrow">↓</span>
+            <a class="arch-destination" href="https://d2iur1wbnrx6.cloudfront.net" target="_blank" rel="noopener">Open Production ↗</a>
+          </div>
+        </div>
+      </div>
+      <p class="architecture-note">CloudFront accesses the private S3 origins through Origin Access Control (OAC). Visitors access the websites through CloudFront HTTPS endpoints.</p>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading">
+        <span class="eyebrow">03 / TECHNOLOGY STACK</span>
+        <h2>AWS and development services</h2>
+        <p>Each service has a specific responsibility in the deployment and content delivery process.</p>
+      </div>
+      <div class="service-list">
+        <article class="service">
+          <div class="service-number">01</div><div><h3>Amazon S3</h3><p>Object storage for website files. Two separate private buckets hold development and production website assets.</p><span class="tag">Storage</span><span class="tag">Private buckets</span></div>
+        </article>
+        <article class="service">
+          <div class="service-number">02</div><div><h3>Amazon CloudFront</h3><p>Content delivery network that serves website content over HTTPS and uses caching to improve delivery performance.</p><span class="tag">CDN</span><span class="tag">HTTPS</span><span class="tag">Caching</span></div>
+        </article>
+        <article class="service">
+          <div class="service-number">03</div><div><h3>CloudFront Origin Access Control</h3><p>Allows the CloudFront distributions to access their private S3 origins without enabling public bucket access.</p><span class="tag">Origin security</span></div>
+        </article>
+        <article class="service">
+          <div class="service-number">04</div><div><h3>GitHub</h3><p>Stores the source code and maintains separate main and develop branches for production and development.</p><span class="tag">Version control</span><span class="tag">Branches</span></div>
+        </article>
+        <article class="service">
+          <div class="service-number">05</div><div><h3>GitHub Actions</h3><p>Runs automated workflows on branch pushes, deploys the matching website directory to S3, and requests CloudFront cache invalidation.</p><span class="tag">CI/CD</span><span class="tag">Automation</span></div>
+        </article>
+        <article class="service">
+          <div class="service-number">06</div><div><h3>AWS IAM</h3><p>A dedicated deployment identity uses a restricted policy for the two project buckets and the two CloudFront distributions. Credentials are stored as GitHub repository secrets.</p><span class="tag">Access control</span><span class="tag">Least privilege</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tinted" id="pipeline">
+      <div class="section-heading">
+        <span class="eyebrow">04 / CI/CD AUTOMATION</span>
+        <h2>From code change to cloud deployment</h2>
+        <p>Each branch has its own GitHub Actions workflow and deployment destination.</p>
+      </div>
+      <div class="grid two">
+        <article class="pipeline-card">
+          <div class="pipeline-header"><span class="pill dev-pill">DEVELOPMENT</span><span class="file-name">deploy-dev.yml</span></div>
+          <h3>Develop branch workflow</h3>
+          <ol class="steps">
+            <li>Developer pushes changes to <code>develop</code>.</li>
+            <li>GitHub Actions starts the development workflow.</li>
+            <li>AWS credentials are configured from GitHub secrets.</li>
+            <li><code>aws s3 sync</code> deploys the <code>dev/</code> directory.</li>
+            <li>CloudFront invalidation is requested for the development distribution.</li>
+          </ol>
+          <a class="text-link" href="https://d1qwc8y6ci64u3.cloudfront.net" target="_blank" rel="noopener">Visit development website ↗</a>
+        </article>
+        <article class="pipeline-card">
+          <div class="pipeline-header"><span class="pill prod-pill">PRODUCTION</span><span class="file-name">deploy-prod.yml</span></div>
+          <h3>Main branch workflow</h3>
+          <ol class="steps">
+            <li>Approved changes are pushed or merged into <code>main</code>.</li>
+            <li>GitHub Actions starts the production workflow.</li>
+            <li>AWS credentials are configured from GitHub secrets.</li>
+            <li><code>aws s3 sync</code> deploys the <code>prod/</code> directory.</li>
+            <li>CloudFront invalidation is requested for the production distribution.</li>
+          </ol>
+          <a class="text-link" href="https://d2iur1wbnrx6.cloudfront.net" target="_blank" rel="noopener">Visit production website ↗</a>
+        </article>
+      </div>
+      <div class="info-banner"><strong>Important:</strong> The <code>--delete</code> option in the synchronization command removes destination objects that no longer exist in the corresponding source directory. Keep each workflow mapped to its intended bucket.</div>
+    </section>
+
+    <section class="section" id="security">
+      <div class="section-heading">
+        <span class="eyebrow">05 / SECURITY DESIGN</span>
+        <h2>Security and access control</h2>
+        <p>The infrastructure is designed to avoid public S3 origins and limit deployment permissions.</p>
+      </div>
+      <div class="grid two">
+        <article class="card security-card"><h3>Private S3 storage</h3><p>Block Public Access is enabled, ACLs are disabled, and the website buckets are not configured for public website hosting.</p></article>
+        <article class="card security-card"><h3>Origin Access Control</h3><p>CloudFront uses OAC to access the S3 origins. Visitors use the CloudFront HTTPS endpoints rather than public S3 object URLs.</p></article>
+        <article class="card security-card"><h3>HTTPS delivery</h3><p>CloudFront viewer protocol policy redirects HTTP requests to HTTPS.</p></article>
+        <article class="card security-card"><h3>IAM least privilege</h3><p>The deployment policy limits S3 listing and object changes to the project buckets and invalidation requests to the project distributions.</p></article>
+        <article class="card security-card"><h3>GitHub secrets</h3><p>AWS access key credentials are stored as GitHub Actions secrets instead of being written into workflow files.</p></article>
+        <article class="card security-card"><h3>Environment separation</h3><p>Separate branches, workflows, buckets and distributions reduce the risk of accidental cross-environment deployment.</p></article>
+      </div>
+      <div class="warning-note">Security improvement opportunity: this implementation uses long-lived IAM access keys stored in GitHub secrets. GitHub OIDC with temporary AWS credentials is a recommended future improvement.</div>
+    </section>
+
+    <section class="section dark-section" id="testing">
+      <div class="section-heading">
+        <span class="eyebrow">06 / VALIDATION</span>
+        <h2>Deployment and testing</h2>
+        <p>Both automated workflows have been executed successfully, as indicated by green success checks in GitHub Actions.</p>
+      </div>
+      <div class="test-table">
+        <div class="test-row test-head"><span>Test / Verification</span><span>Expected result</span><span>Status</span></div>
+        <div class="test-row"><span>Development workflow</span><span>Workflow succeeds on develop push</span><b class="pass">PASS</b></div>
+        <div class="test-row"><span>Production workflow</span><span>Workflow succeeds on main push</span><b class="pass">PASS</b></div>
+        <div class="test-row"><span>Development endpoint</span><span>Website available through HTTPS</span><b class="pass">VERIFIED</b></div>
+        <div class="test-row"><span>Production endpoint</span><span>Website available through HTTPS</span><b class="pass">VERIFIED</b></div>
+        <div class="test-row"><span>S3 access configuration</span><span>Private bucket access through OAC</span><b class="pass">CONFIGURED</b></div>
+        <div class="test-row"><span>Cache invalidation</span><span>Invalidation command included in workflows</span><b class="pass">CONFIGURED</b></div>
+      </div>
+      <p class="small-note">These results reflect the deployment checks completed during project setup. Additional browser, cross-environment isolation, performance and security tests can be documented as they are performed.</p>
+    </section>
+
+    <section class="section" id="deployment">
+      <div class="section-heading">
+        <span class="eyebrow">07 / DEPLOYMENT INFORMATION</span>
+        <h2>Live environments</h2>
+        <p>Explore both independently deployed versions of the project.</p>
+      </div>
+      <div class="grid two">
+        <article class="environment-card dev-environment">
+          <span class="pill dev-pill">DEVELOPMENT</span>
+          <h3>Development environment</h3>
+          <p>Used to test and validate website changes before production deployment.</p>
+          <dl><dt>Branch</dt><dd>develop</dd><dt>S3 bucket</dt><dd>multi-env-dev-abdulsami-2026</dd><dt>CloudFront ID</dt><dd>E5P82P0WU4YGP</dd></dl>
+          <a class="btn primary full" href="https://d1qwc8y6ci64u3.cloudfront.net" target="_blank" rel="noopener">Open Development ↗</a>
+        </article>
+        <article class="environment-card prod-environment">
+          <span class="pill prod-pill">PRODUCTION</span>
+          <h3>Production environment</h3>
+          <p>Hosts the production version deployed from the main branch.</p>
+          <dl><dt>Branch</dt><dd>main</dd><dt>S3 bucket</dt><dd>multi-env-prod-abdulsami-2026</dd><dt>CloudFront ID</dt><dd>EI5SHIZUPA0XB</dd></dl>
+          <a class="btn secondary full" href="https://d2iur1wbnrx6.cloudfront.net" target="_blank" rel="noopener">Open Production ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section tinted" id="outcomes">
+      <div class="section-heading">
+        <span class="eyebrow">08 / LEARNING OUTCOMES</span>
+        <h2>What this project demonstrates</h2>
+      </div>
+      <div class="grid three">
+        <article class="card"><h3>Cloud storage</h3><p>Using Amazon S3 to store and organize static website assets.</p></article>
+        <article class="card"><h3>Content delivery</h3><p>Using CloudFront distributions, HTTPS and caching for web delivery.</p></article>
+        <article class="card"><h3>Cloud security</h3><p>Applying IAM permissions, private buckets and controlled origin access.</p></article>
+        <article class="card"><h3>Version control</h3><p>Managing separate development and production branches in GitHub.</p></article>
+        <article class="card"><h3>CI/CD</h3><p>Automating deployments with GitHub Actions and AWS CLI commands.</p></article>
+        <article class="card"><h3>Environment management</h3><p>Maintaining independent deployment destinations and workflows.</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <span class="eyebrow">09 / FUTURE IMPROVEMENTS</span>
+        <h2>Possible next enhancements</h2>
+      </div>
+      <ul class="future-list">
+        <li>Replace long-lived IAM access keys with GitHub OIDC and temporary credentials.</li>
+        <li>Add automated HTML validation and deployment checks before publishing.</li>
+        <li>Introduce protected production deployments and approval requirements.</li>
+        <li>Configure custom domains and managed TLS certificates if required.</li>
+        <li>Add monitoring, access logging and cost monitoring where appropriate.</li>
+        <li>Evaluate rollback procedures using versioned website artifacts.</li>
+      </ul>
+    </section>
+
+    <section class="closing">
+      <span class="eyebrow">CLOUD COMPUTING PROJECT</span>
+      <h2>Build. Deploy. Deliver.</h2>
+      <p>A practical demonstration of cloud storage, content delivery, security and automated deployment using AWS and GitHub Actions.</p>
+      <a class="btn primary" href="https://github.com/AbdulSami2005/multi-environment-static-hosting" target="_blank" rel="noopener">Explore Source Code ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home">Cloud<span>Deploy</span></a>
+    <p>Multi-Environment Static Web Hosting with CDN</p>
+    <p>Cloud Computing Academic Project · Development Environment</p>
+    <p class="footer-small">Built with HTML, CSS, Amazon S3, Amazon CloudFront and GitHub Actions.</p>
+  </footer>
 </body>
 </html>
