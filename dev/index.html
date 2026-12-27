@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Environment CDN | Development</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-environment="development">
+    <header>
+        <div class="brand">CLOUD<span>DEPLOY</span></div>
+        <span class="environment dev">DEVELOPMENT</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">AWS CLOUD COMPUTING PROJECT</p>
+            <h1>Multi-Environment<br>Static Web Hosting</h1>
+            <p>Globally distributed website powered by Amazon S3,
+               CloudFront CDN and automated deployment pipelines.</p>
+            <div class="status">
+                <span class="dot"></span> Development environment active
+            </div>
+        </section>
+
+        <section class="grid">
+            <article class="card">
+                <h3>Environment</h3>
+                <p class="value">DEV</p>
+                <small>Development deployment</small>
+            </article>
+            <article class="card">
+                <h3>Deployment Version</h3>
+                <p class="value">v1.0.0</p>
+                <small>Release 001</small>
+            </article>
+            <article class="card">
+                <h3>Hosting Service</h3>
+                <p class="value">Amazon S3</p>
+                <small>Private object storage</small>
+            </article>
+            <article class="card">
+                <h3>CDN Service</h3>
+                <p class="value">CloudFront</p>
+                <small>Global edge delivery</small>
+            </article>
+        </section>
+
+        <section class="info">
+            <h2>Infrastructure Overview</h2>
+            <p>Storage: Amazon S3</p>
+            <p>Content Delivery: Amazon CloudFront</p>
+            <p>Security: HTTPS and private S3 origin</p>
+            <p>Region: Asia Pacific (Sydney)</p>
+            <p>Deployment: GitHub Actions (planned)</p>
+            <p>Last updated: <span id="updated"></span></p>
+        </section>
+    </main>
+
+    <footer>Multi-Environment Static Web Hosting with CDN | Development</footer>
+    <script>
+        document.getElementById("updated").textContent =
+            new Date().toLocaleString();
+    </script>
+</body>
+</html>
